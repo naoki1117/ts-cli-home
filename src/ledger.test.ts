@@ -77,6 +77,7 @@ describe("amountValidation", () => {
     expect(() => amountValidation("")).toThrow();
     expect(() => amountValidation("   ")).toThrow();
   });
+
   it("16進数・指数表記はエラーになる", () => {
     expect(() => amountValidation("0x10")).toThrow();
     expect(() => amountValidation("1e3")).toThrow();
