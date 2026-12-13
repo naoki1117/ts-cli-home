@@ -61,12 +61,19 @@ export const categoryValidation = (input: string): Entry["category"] => {
 };
 
 export const amountValidation = (input: string): number => {
-  const value = Number(input.trim());
-  if (value <= 0 || !value || value % 1 !== 0) {
+  const trimmed = input.trim();
+
+  if (!/^\d+$/.test(trimmed)) {
     throw new Error(
       "有効な正の数値で入力してください※小数点、マイナス符号、空白NG",
     );
   }
+
+  const value = Number(trimmed);
+  if (value <= 0) {
+    throw new Error("1以上の金額を入力してください");
+  }
+
   return value;
 };
 
